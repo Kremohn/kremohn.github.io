@@ -426,7 +426,8 @@ footer .xm-holly{margin-bottom:16px}
       <label class="field"><span>Colonia o zona</span><input type="text" id="o-col" autocomplete="address-level3" placeholder="Ej.: Col. Palmira" required aria-describedby="o-colhint"></label>
       <p class="hint warn" id="o-colhint" hidden>Escribe tu colonia o zona para confirmar el costo de delivery.</p>
     </div>
-    <label class="field"><span>¿Para qué día?</span><input type="date" id="o-date"></label>
+    <label class="field"><span>¿Para qué día?</span><select id="o-date"></select></label>
+    <p class="hint" id="o-closed" data-fest hidden>El 25 de diciembre y el 1 de enero estamos cerrados: esas fechas no aparecen.</p>
     <label class="field"><span>Ventana de 2 horas</span><select id="o-win"></select></label>
     <label class="field"><span>Tu nombre</span><input type="text" id="o-name" autocomplete="name" placeholder="Para saludarte en el chat"></label>
     <p class="hint" id="o-hint"></p>
@@ -678,6 +679,8 @@ const hasLev=()=>cart.some(x=>ITEMS[x.id].lev);
 const CLOSED=['12-25','01-01'];
 const isClosed=iso=>CLOSED.includes(iso.slice(5));
 const nextOpen=iso=>{while(isClosed(iso))iso=addDays(iso,1);return iso};
+/* Lista de fechas: solo días abiertos (no se puede elegir el 25-12 ni el 1-1) */
+function fillDates(){const el=$('#o-date'),prev=el.value,m=minDate(),o=[];for(let i=0;i<60;i++){const d=addDays(m,i);if(!isClosed(d))o.push(`<option value="${d}">${human(d).replace(/^./,c=>c.toUpperCase())}</option>`)}el.innerHTML=o.join('');const ok=prev&&el.querySelector(`option[value="${prev}"]`);el.value=ok?prev:el.options[0].value;return !!prev&&!ok}
 function minDate(lev=hasLev()){const n=hnNow();return nextOpen(addDays(n.date,(lev?3:1)+(n.hour<15?0:1)))}
 let mode='delivery', pay='transferencia';
 /* Link de pago con tarjeta (CompraClick BAC). Pegar aquí el link fijo de Kremó; vacío = se manda por el chat. */
@@ -712,7 +715,7 @@ function drawOrder(){
   else ul.innerHTML=cart.map((x,k)=>{const i=ITEMS[x.id];return `<li><div><div class="nm">${i.name}</div><div class="sz">${i.sizes[x.size].n}${x.top?' · topping de '+x.top.toLowerCase():''}${x.gift?' · envoltura de regalo':''}${x.ded?`<span class="ex">Dedicatoria: «${esc(x.ded)}»</span>`:''}${x.note?`<span class="ex">Nota: ${esc(x.note)}</span>`:''}</div></div><div class="pr">${L(unit(i,x.size,x.top,x.gift)*x.q)}</div>
    <div class="stepper"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">${x.q===1?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>':'−'}</button><output>${x.q}</output><button data-k="${k}" data-d="1" aria-label="Agregar uno">+</button></div></li>`}).join('');
   ul.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const x=cart[+b.dataset.k];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.k,1);save();drawOrder();if(!cart.length)hide()});
-  const d=$('#o-date'); d.min=minDate(); if(!d.value||d.value<d.min)d.value=d.min;
+  fillDates();
   drawLogistics();
 }
 function cutText(){
@@ -726,14 +729,12 @@ function cutText(){
   $('#heroCut').textContent=closed?` Hoy ya cerramos pedidos para mañana: puedes agendar a partir del ${human(minDate(false))}.`:'';
 }
 function drawLogistics(){
-  const dEl=$('#o-date'), m=minDate(); dEl.min=m;
-  let fix=false, shut=false; if(!dEl.value||dEl.value<m){if(dEl.value)fix=true;dEl.value=m}
-  if(isClosed(dEl.value)){shut=dEl.value;dEl.value=nextOpen(dEl.value)}
+  const dEl=$('#o-date'), m=minDate();
+  const fix=fillDates();
   cutText();
   const d=dEl.value, wd=d?dow(d):null, is24=d&&d.slice(5)==='12-24', noPick=d&&(d.slice(5)==='12-23'||d.slice(5)==='12-24');
   const msgs=[];
   if(fix)msgs.push(`Esa fecha ya no está disponible: la pasamos al ${human(m)}.`);
-  if(shut)msgs.push(`El ${shut.slice(5)==='12-25'?'25 de diciembre':'1 de enero'} estamos cerrados: lo pasamos al ${human(d)}.`);
   // Pick up: lunes a viernes; el 23 y el 24-12 solo delivery
   const pickOk=!(wd===0||wd===6||noPick);
   if(mode==='pickup'&&!pickOk){mode='delivery';msgs.push(noPick?'El 23 y el 24 de diciembre solo hay delivery.':'Los fines de semana no hay pick up; lo cambiamos a delivery.')}
@@ -770,10 +771,11 @@ $('#o-name').oninput=waHref;
 $('#o-win').onchange=waHref;
 function waHref(){
   if(!cart.length)return;
+  const dv=$('#o-date').value, badDate=!dv||isClosed(dv)||dv<minDate();
   const needRtn=$('#o-inv').checked&&!rtnOk(), needCol=mode==='delivery'&&!$('#o-col').value.trim();
   $('#o-rtnhint').hidden=!needRtn; $('#o-colhint').hidden=!needCol;
-  $('#o-send').classList.toggle('off',needRtn||needCol);
-  $('#o-send').setAttribute('aria-disabled',needRtn||needCol);
+  $('#o-send').classList.toggle('off',needRtn||needCol||badDate);
+  $('#o-send').setAttribute('aria-disabled',needRtn||needCol||badDate);
   const d=$('#o-date').value, c=calc(), del=c.del, name=$('#o-name').value.trim(), inv=$('#o-invname').value.trim(), rtn=$('#o-rtn').value.trim();
   const lines=cart.map(x=>{const i=ITEMS[x.id];return [`• ${x.q} × ${i.name} (${i.sizes[x.size].n}${x.top?', topping de '+x.top.toLowerCase():''}) — ${L(unit(i,x.size,x.top,x.gift)*x.q)}`,
     x.gift?`   🎁 Envoltura de regalo con chongo (+${L(GIFT)} c/u)`:null, x.ded?`   ✍️ Dedicatoria: «${x.ded}»`:null, x.note?`   📝 ${x.note}`:null].filter(Boolean).join('\n')});
