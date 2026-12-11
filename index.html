@@ -247,6 +247,9 @@ footer .xm-holly{margin-bottom:16px}
 .paysteps ol{margin:6px 0 0 18px;display:grid;gap:4px}
 .paysteps b{color:var(--fg);font-weight:500}
 .paynow{width:100%;margin-top:12px}
+.acct{display:block;width:100%;max-width:300px;margin:10px auto 0;border-radius:12px}
+.copy{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:300px;margin:8px auto 0;padding:11px 14px;border:1px solid var(--line-2);border-radius:999px;font:500 13.5px/1 var(--sans);color:var(--fg)}
+.copy.ok{border-color:var(--accent)}
 .check{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px;color:var(--fg);cursor:pointer}
 .field textarea{resize:vertical;min-height:52px}
 .sz .ex{display:block;margin-top:2px}
@@ -296,8 +299,8 @@ footer .xm-holly{margin-bottom:16px}
     <h2 id="h-pedir">Tu postre en tres pasos</h2>
     <ol class="steps">
       <li><span class="n">1</span><div><b>Arma tu pedido aquí</b><p>Elige el postre y el tamaño, y toca «Pedir por WhatsApp». También puedes escribirnos por DM en Instagram.</p></div></li>
-      <li><span class="n">2</span><div><b>Confirmamos tus datos de entrega</b><p>Quién recibe, teléfono, dirección con referencia y la ventana de 2 horas.</p></div></li>
-      <li><span class="n">3</span><div><b>Pagas y queda agendado</b><p>Te mandamos los datos de pago; con tu comprobante, el pedido queda en agenda.</p></div></li>
+      <li><span class="n">2</span><div><b>Pagas y guardas la captura</b><p>Con transferencia, la cuenta y el total exacto aparecen en tu pedido. Con tarjeta, te mandamos el link.</p></div></li>
+      <li><span class="n">3</span><div><b>Nos mandas tu comprobante y queda agendado</b><p>Lo adjuntas en el chat con tu pedido; confirmamos quién recibe, la dirección y la ventana de 2 horas.</p></div></li>
     </ol>
     <div class="cta">
       <a class="btn solid" href="https://wa.me/50492664235" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp 9266-4235</a>
@@ -333,7 +336,7 @@ footer .xm-holly{margin-bottom:16px}
         <ul>
           <li>Link de pago con tarjeta.</li>
           <li>Transferencia o depósito a BAC, a nombre de KREMÓ S.A.</li>
-          <li>Todo por adelantado: el pedido se agenda al recibir tu comprobante.</li>
+          <li>Todo por adelantado: el pedido se agenda solo al recibir tu comprobante.</li>
         </ul>
       </div>
       <div class="box">
@@ -445,14 +448,20 @@ footer .xm-holly{margin-bottom:16px}
       <label class="field"><span>RTN</span><input type="text" id="o-rtn" inputmode="numeric" maxlength="16" placeholder="14 dígitos" required aria-describedby="o-rtnhint"></label>
       <p class="hint warn" id="o-rtnhint" hidden>Para la factura necesitamos tu RTN (14 dígitos).</p>
     </div>
-    <p class="hint" id="o-zone">Si tu colonia queda fuera del casco urbano, el delivery es de L 260. Revisamos tu colonia en el chat antes del pago.</p>
+    <p class="hint" id="o-zone">Si tu colonia queda fuera del casco urbano, el delivery es de L 260. Si elegiste otra zona, la diferencia se ajusta en el chat.</p>
 
     <p class="eyebrow label">¿Cómo pagas?</p>
     <div class="seg" id="o-pay">
       <button class="opt" data-pay="transferencia" aria-pressed="true">Transferencia bancaria</button>
       <button class="opt" data-pay="tarjeta" aria-pressed="false">Tarjeta (link de pago)</button>
     </div>
-    <div class="paysteps" id="o-paytxt"></div>
+    <div class="paysteps" id="o-paytxt">
+      <b>Transferencia o depósito a BAC</b>, a nombre de KREMÓ S.A.
+      <img class="acct" src="img/pago-transferencia.jpg" alt="Transferencia BAC, a nombre de KREMÓ S.A., cuenta 758852571" loading="lazy">
+      <button class="copy" id="o-copy" type="button">Copiar número de cuenta</button>
+      <ol><li>Transfiere el total exacto: <b id="o-ttotal"></b>.</li><li>Toma una captura del comprobante.</li><li>Toca «Pedir por WhatsApp» y adjunta la captura: con eso tu pedido queda agendado.</li></ol>
+      <label class="check"><input type="checkbox" id="o-tpaid"><span>Ya transferí y tengo la captura</span></label>
+    </div>
     <div class="paysteps" id="o-card" hidden>
       <b>Tarjeta de crédito o débito</b>, con el link de pago de BAC.
       <ol id="o-cardsteps"></ol>
@@ -460,6 +469,7 @@ footer .xm-holly{margin-bottom:16px}
       <label class="check" id="o-paidwrap"><input type="checkbox" id="o-paid"><span>Ya pagué y tengo la captura</span></label>
     </div>
     <a class="btn solid send" id="o-send" href="https://wa.me/50492664235" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Pedir por WhatsApp</a>
+    <p class="hint warn" id="o-paidhint" hidden>Primero transfiere y marca «Ya transferí y tengo la captura»: sin comprobante no podemos agendar tu pedido.</p>
     <p class="hint sendnote" id="o-sendnote" hidden>Al abrirse WhatsApp, envía el mensaje y adjunta la captura de tu pago (📎 → Fotos).</p>
   </div>
 </div>
@@ -685,16 +695,14 @@ function minDate(lev=hasLev()){const n=hnNow();return nextOpen(addDays(n.date,(l
 let mode='delivery', pay='transferencia';
 /* Link de pago con tarjeta (CompraClick BAC). Pegar aquí el link fijo de Kremó; vacío = se manda por el chat. */
 const PAY_LINK='';
-const PAYTXT={
-  transferencia:'<b>Transferencia o depósito a BAC</b>, a nombre de KREMÓ S.A.<ol><li>Envías tu pedido por WhatsApp.</li><li>Te confirmamos fecha, entrega y total, y te mandamos la cuenta.</li><li>Transfieres y nos mandas la captura del comprobante: tu pedido queda agendado.</li></ol>',
-  tarjeta:'<b>Link de pago con tarjeta</b> (BAC).<ol><li>Envías tu pedido por WhatsApp.</li><li>Te confirmamos fecha, entrega y total, y te mandamos el link.</li><li>Pagas en el link y nos mandas la captura: tu pedido queda agendado.</li></ol>'};
+const ACCT='758852571'; /* Cuenta BAC de KREMÓ S.A. (la misma de la imagen de medios de pago v3) */
 function fee(wd){const z=$('#o-zonesel').value;return z==='fuera'?260:(wd===0?160:130)}
 function calc(){const d=$('#o-date').value, wd=d?dow(d):null, sub=subtotal(), del=mode==='delivery'?fee(wd):0, inv=$('#o-inv').checked, isv=inv?Math.round((sub+del)*15)/100:0;return{sub,del,inv,isv,total:Math.round((sub+del+isv)*100)/100,wd}}
 function orderTotal(){return calc().total}
 function drawPay(){
   document.querySelectorAll('#o-pay .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pay===pay));
   const card=pay==='tarjeta', t=L(orderTotal());
-  $('#o-paytxt').hidden=card; $('#o-paytxt').innerHTML=PAYTXT.transferencia;
+  $('#o-paytxt').hidden=card; $('#o-ttotal').textContent=t;
   $('#o-card').hidden=!card;
   if(card){
     $('#o-cardsteps').innerHTML=PAY_LINK
@@ -703,7 +711,7 @@ function drawPay(){
     $('#o-paidwrap').hidden=!PAY_LINK; if(!PAY_LINK)$('#o-paid').checked=false;
     const a=$('#o-paylink'); a.hidden=!PAY_LINK; if(PAY_LINK){a.href=PAY_LINK;a.textContent=`Pagar con tarjeta · ${t}`}
   }
-  $('#o-sendnote').hidden=!(card&&$('#o-paid').checked);
+  $('#o-sendnote').hidden=!(card?$('#o-paid').checked:$('#o-tpaid').checked);
   waHref();
 }
 const WIN=['10:00 a. m. – 12:00 m.','11:00 a. m. – 1:00 p. m.','1:00 – 3:00 p. m.','3:00 – 5:00 p. m.'];
@@ -761,7 +769,8 @@ function drawLogistics(){
 document.querySelectorAll('#o-mode .opt').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;drawLogistics()});
 $('#o-date').onchange=drawLogistics;
 document.querySelectorAll('#o-pay .opt').forEach(b=>b.onclick=()=>{pay=b.dataset.pay;drawPay()});
-$('#o-paid').onchange=drawPay;
+$('#o-paid').onchange=drawPay; $('#o-tpaid').onchange=drawPay;
+$('#o-copy').onclick=async()=>{const b=$('#o-copy');try{await navigator.clipboard.writeText(ACCT)}catch(e){const t=document.createElement('textarea');t.value=ACCT;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}b.textContent='Copiado: '+ACCT;b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar número de cuenta';b.classList.remove('ok')},2500)};
 $('#o-inv').onchange=drawLogistics;
 $('#o-zonesel').onchange=drawLogistics; $('#o-col').oninput=waHref;
 $('#o-invname').oninput=waHref; $('#o-rtn').oninput=waHref;
@@ -774,8 +783,10 @@ function waHref(){
   const dv=$('#o-date').value, badDate=!dv||isClosed(dv)||dv<minDate();
   const needRtn=$('#o-inv').checked&&!rtnOk(), needCol=mode==='delivery'&&!$('#o-col').value.trim();
   $('#o-rtnhint').hidden=!needRtn; $('#o-colhint').hidden=!needCol;
-  $('#o-send').classList.toggle('off',needRtn||needCol||badDate);
-  $('#o-send').setAttribute('aria-disabled',needRtn||needCol||badDate);
+  const needPaid=pay==='transferencia'&&!$('#o-tpaid').checked;
+  $('#o-paidhint').hidden=!needPaid;
+  $('#o-send').classList.toggle('off',needRtn||needCol||badDate||needPaid);
+  $('#o-send').setAttribute('aria-disabled',needRtn||needCol||badDate||needPaid);
   const d=$('#o-date').value, c=calc(), del=c.del, name=$('#o-name').value.trim(), inv=$('#o-invname').value.trim(), rtn=$('#o-rtn').value.trim();
   const lines=cart.map(x=>{const i=ITEMS[x.id];return [`• ${x.q} × ${i.name} (${i.sizes[x.size].n}${x.top?', topping de '+x.top.toLowerCase():''}) — ${L(unit(i,x.size,x.top,x.gift)*x.q)}`,
     x.gift?`   🎁 Envoltura de regalo con chongo (+${L(GIFT)} c/u)`:null, x.ded?`   ✍️ Dedicatoria: «${x.ded}»`:null, x.note?`   📝 ${x.note}`:null].filter(Boolean).join('\n')});
@@ -787,7 +798,7 @@ function waHref(){
     `Total: ${L(c.total)}`,
     c.inv?`🧾 Necesito factura${inv?' a nombre de '+inv:''}${rtn?' · RTN '+rtn:''}`:null,'',
     d?`📅 ${human(d)} · ${$('#o-win').value}`:'',
-    pay==='transferencia'?'💳 Pago: transferencia bancaria':($('#o-paid').checked?`💳 Pago: tarjeta (link de pago). ✅ Ya pagué ${L(c.total)}; te adjunto la captura.`:'💳 Pago: tarjeta (link de pago)'),
+    pay==='transferencia'?`💳 Pago: transferencia BAC. ✅ Ya transferí ${L(c.total)}; te adjunto el comprobante.`:($('#o-paid').checked?`💳 Pago: tarjeta (link de pago). ✅ Ya pagué ${L(c.total)}; te adjunto la captura.`:'💳 Pago: tarjeta (link de pago)'),
     mode==='delivery'?'Ahora te paso la dirección y los datos de quien recibe.':''].filter(l=>l!==null).filter((l,k,a)=>!(l===''&&a[k-1]==='')).join('\n').trim();
   $('#o-send').href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
 }
