@@ -591,7 +591,7 @@ function route(){
 window.addEventListener('hashchange',route);
 
 /* ---------- Portada: fotos que se alternan ---------- */
-const SLIDES=[['tarta-vasca-navidena','Tarta Vasca versión Navidad'],['frutos-rojos','Cheesecake de Frutos Rojos'],['london-cake','London Cake'],['dulce-de-leche','Cheesecake de Dulce de Leche'],['monkey-bread','Monkey Bread']];
+const SLIDES=[['london-ano-nuevo','London Cake versión Año Nuevo'],['tarta-vasca-navidena','Tarta Vasca versión Navidad'],['frutos-rojos','Cheesecake de Frutos Rojos'],['dulce-de-leche','Cheesecake de Dulce de Leche'],['monkey-bread','Monkey Bread']];
 function stage(){
   const st=$('#stage');
   st.insertAdjacentHTML('afterbegin',SLIDES.map(([f,n],k)=>`<img class="slide" src="img/${f}.jpg" alt="${n}" ${k?'loading="lazy"':''}>`).join(''));
