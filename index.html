@@ -491,7 +491,7 @@ const cake=(m,f)=>[{n:M,p:m,s:P810},{n:F,p:f,s:P1620}];
 const MENU=[
  {id:'temporada',cover:'pecan-pie',name:'De temporada',chip:'Temporada',desc:'Disponibles solo por temporada.',items:[
   {id:'londonan',name:'London Cake versión Año Nuevo',img:'london-ano-nuevo',badge:'De temporada',desc:'Nuestro London Cake con corona de fin de año: cherries, blueberries, romero, canela en raja y anís estrellado. Tres capas de bizcocho húmedo de chocolate, toffee batido y ganache.',sizes:cake(1300,2410)},
-  {id:'tvn',name:'Tarta Vasca Navideña',img:'tarta-vasca-navidena',badge:'De temporada',desc:'Nuestra interpretación del clásico vasco, con un toque navideño: borde de chantilly, jalea de fresa hecha en casa, fresas, arándanos y romero.',sizes:std(740,1390)},
+  {id:'tvn',name:'Tarta Vasca versión Navidad',img:'tarta-vasca-navidena',badge:'De temporada',desc:'Nuestra interpretación del clásico vasco, con un toque navideño: borde de chantilly, jalea de fresa hecha en casa, fresas, arándanos y romero.',sizes:std(740,1390)},
   {id:'pumpkin',name:'Pumpkin Swirl Cheesecake',img:'pumpkin-swirl',badge:'De temporada',desc:'Con calabaza especiada en remolino, dulce y aromático, con un final cálido.',sizes:std(680,1350)},
   {id:'apple',name:'Apple Pie Cheesecake',img:'apple-pie-cheesecake',badge:'De temporada',desc:'Con manzanas caramelizadas integradas, crema y una delicada capa de caramelo salado.',sizes:std(790,1495)},
   {id:'pecan',tags:['nut'],name:'Pecan Pie',img:'pecan-pie',badge:'De temporada',desc:'Crust crujiente y dorado, relleno acaramelado con pecanas tostadas en cada bocado.',sizes:std(760,1450)},
@@ -591,7 +591,7 @@ function route(){
 window.addEventListener('hashchange',route);
 
 /* ---------- Portada: fotos que se alternan ---------- */
-const SLIDES=[['tarta-vasca-navidena','Tarta Vasca Navideña'],['frutos-rojos','Cheesecake de Frutos Rojos'],['london-cake','London Cake'],['dulce-de-leche','Cheesecake de Dulce de Leche'],['monkey-bread','Monkey Bread']];
+const SLIDES=[['tarta-vasca-navidena','Tarta Vasca versión Navidad'],['frutos-rojos','Cheesecake de Frutos Rojos'],['london-cake','London Cake'],['dulce-de-leche','Cheesecake de Dulce de Leche'],['monkey-bread','Monkey Bread']];
 function stage(){
   const st=$('#stage');
   st.insertAdjacentHTML('afterbegin',SLIDES.map(([f,n],k)=>`<img class="slide" src="img/${f}.jpg" alt="${n}" ${k?'loading="lazy"':''}>`).join(''));
