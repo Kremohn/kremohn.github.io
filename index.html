@@ -277,7 +277,7 @@ footer .xm-holly{margin-bottom:16px}
       <a class="btn solid go" href="#categorias">Ver el menú</a>
     </div>
   </div>
-  <div class="fest" data-fest role="note" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span><b>Fiestas:</b> el <b>23 y el 24 de diciembre solo delivery</b>, sin pick up (el 24, de 10:00 a. m. a 2:00 p. m.). El <b>25 de diciembre y el 1 de enero estamos cerrados</b>.</span></div>
+  <div class="fest" data-fest role="note" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span><b>Cerramos pedidos para Navidad.</b> Ya puedes pedir para el <b>29, 30 y 31 de diciembre</b>. Después descansamos y volvemos el <b data-reopen>11 de enero</b>.</span></div>
   <div class="notice" role="note">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
     <span>Pide con <b>24 horas de anticipación</b> (panes y Monkey Bread, <b>3 días</b>) y <b>antes de las 3:00 p. m.</b> Entregamos en Tegucigalpa y Comayagüela a partir de las 10:00 a. m. Precios sin ISV.<span id="heroCut"></span></span>
@@ -327,7 +327,7 @@ footer .xm-holly{margin-bottom:16px}
         <ul>
           <li>Edificio Palmira, Col. Palmira, frente al Hotel Honduras Maya.</li>
           <li>Lunes a viernes, de 10:00 a. m. a 5:00 p. m.</li>
-          <li>23 y 24 de diciembre: solo delivery.</li>
+          <li>29, 30 y 31 de diciembre: solo delivery. El pick up vuelve el <span data-reopen>11 de enero</span>.</li>
           <li><button class="linkbtn" data-lb>Ver cómo llegar</button></li>
         </ul>
       </div>
@@ -418,9 +418,10 @@ footer .xm-holly{margin-bottom:16px}
       <button class="opt" data-mode="delivery" aria-pressed="true">Delivery</button>
       <button class="opt" data-mode="pickup" aria-pressed="false">Pick up</button>
     </div>
+    <p class="hint" id="o-nopick" data-fest hidden>El 29, 30 y 31 de diciembre solo hay delivery. El pick up vuelve el <span data-reopen>11 de enero</span>.</p>
     <button class="pick" id="o-pick" data-lb hidden><img src="img/pickup.jpg" alt=""><div><b>Así llegas por tu postre</b><span>Toca para ver la dirección y cómo subir. También te la mandamos por WhatsApp al confirmar tu pago.</span></div></button>
     <div class="cut" id="o-cut"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="o-cuttxt"></span></div>
-    <div class="fest" data-fest role="note" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span><b>Fiestas:</b> el <b>23 y el 24 de diciembre solo delivery</b>, sin pick up (el 24, de 10:00 a. m. a 2:00 p. m.). El <b>25 de diciembre y el 1 de enero estamos cerrados</b>.</span></div>
+    <div class="fest" data-fest role="note" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span><b>Cerramos pedidos para Navidad.</b> Ya puedes pedir para el <b>29, 30 y 31 de diciembre</b>. Después descansamos y volvemos el <b data-reopen>11 de enero</b>.</span></div>
     <div id="o-zonef">
       <label class="field"><span>¿Dónde lo entregamos?</span><select id="o-zonesel">
         <option value="urbano">Casco urbano de Tegucigalpa y Comayagüela</option>
@@ -430,7 +431,7 @@ footer .xm-holly{margin-bottom:16px}
       <p class="hint warn" id="o-colhint" hidden>Escribe tu colonia o zona para confirmar el costo de delivery.</p>
     </div>
     <label class="field"><span>¿Para qué día?</span><select id="o-date"></select></label>
-    <p class="hint" id="o-closed" data-fest hidden>El 25 de diciembre y el 1 de enero estamos cerrados: esas fechas no aparecen.</p>
+    <p class="hint" id="o-closed" data-fest hidden>Del 22 al 28 de diciembre y del 1 al <span data-reopen-last>10</span> de enero no hay entregas: esas fechas no aparecen.</p>
     <label class="field"><span>Ventana de 2 horas</span><select id="o-win"></select></label>
     <label class="field"><span>Tu nombre</span><input type="text" id="o-name" autocomplete="name" placeholder="Para saludarte en el chat"></label>
     <p class="hint" id="o-hint"></p>
@@ -688,7 +689,14 @@ const human=iso=>{const t=new Date(iso+'T12:00:00Z');return `${DAYS[t.getUTCDay(
 const hasLev=()=>cart.some(x=>ITEMS[x.id].lev);
 /* Cerrado: 25 de diciembre y 1 de enero (Ariel, 10-12-2026) */
 const CLOSED=['12-25','01-01'];
-const isClosed=iso=>CLOSED.includes(iso.slice(5));
+/* ▼ FECHA DE REAPERTURA EN ENERO: cambiar solo esta línea (p. ej. '2027-01-12'). Todo lo demás se ajusta solo. */
+const REOPEN='2027-01-11';
+/* Cierres (Ariel, 22-12-2026): no hay pedidos del 22 al 28 de diciembre ni del 1 de enero hasta el día antes de REOPEN */
+const CLOSED_RANGES=[['2026-12-22','2026-12-28'],['2027-01-01',addDays(REOPEN,-1)]];
+/* Solo delivery, sin pick up, hasta la reapertura (el 29, 30 y 31 de diciembre) */
+const NOPICK_RANGES=[['2026-12-23',addDays(REOPEN,-1)]];
+const inRanges=(iso,R)=>R.some(([a,b])=>iso>=a&&iso<=b);
+const isClosed=iso=>CLOSED.includes(iso.slice(5))||inRanges(iso,CLOSED_RANGES);
 const nextOpen=iso=>{while(isClosed(iso))iso=addDays(iso,1);return iso};
 /* Lista de fechas: solo días abiertos (no se puede elegir el 25-12 ni el 1-1) */
 function fillDates(){const el=$('#o-date'),prev=el.value,m=minDate(),o=[];for(let i=0;i<60;i++){const d=addDays(m,i);if(!isClosed(d))o.push(`<option value="${d}">${human(d).replace(/^./,c=>c.toUpperCase())}</option>`)}el.innerHTML=o.join('');const ok=prev&&el.querySelector(`option[value="${prev}"]`);el.value=ok?prev:el.options[0].value;return !!prev&&!ok}
@@ -729,8 +737,11 @@ function drawOrder(){
 }
 function cutText(){
   const n=hnNow(), m=minDate(), closed=n.hour>=15, lev=hasLev();
-  $('#o-cut').classList.toggle('closed',closed||lev);
-  $('#o-cuttxt').textContent=lev
+  const pushed=m>addDays(n.date,(lev?3:1)+(closed?1:0));
+  $('#o-cut').classList.toggle('closed',closed||lev||pushed);
+  $('#o-cuttxt').textContent=pushed&&!lev
+    ?`La primera fecha disponible para tu pedido es el ${human(m)}.`
+    :lev
     ?`Los panes, el brioche y el Monkey Bread se piden con 3 días de anticipación (antes de las 3:00 p. m.). La primera fecha disponible para tu pedido es el ${human(m)}.`
     :closed
     ?`Ya cerramos los pedidos para mañana (el cierre es a las 3:00 p. m.). Tu pedido queda registrado a partir del ${human(m)}.`
@@ -741,12 +752,12 @@ function drawLogistics(){
   const dEl=$('#o-date'), m=minDate();
   const fix=fillDates();
   cutText();
-  const d=dEl.value, wd=d?dow(d):null, is24=d&&d.slice(5)==='12-24', noPick=d&&(d.slice(5)==='12-23'||d.slice(5)==='12-24');
+  const d=dEl.value, wd=d?dow(d):null, is24=d&&d.slice(5)==='12-24', noPick=d&&inRanges(d,NOPICK_RANGES);
   const msgs=[];
   if(fix)msgs.push(`Esa fecha ya no está disponible: la pasamos al ${human(m)}.`);
-  // Pick up: lunes a viernes; el 23 y el 24-12 solo delivery
+  // Pick up: lunes a viernes; hasta REOPEN solo delivery
   const pickOk=!(wd===0||wd===6||noPick);
-  if(mode==='pickup'&&!pickOk){mode='delivery';msgs.push(noPick?'El 23 y el 24 de diciembre solo hay delivery.':'Los fines de semana no hay pick up; lo cambiamos a delivery.')}
+  if(mode==='pickup'&&!pickOk){mode='delivery';msgs.push(noPick?'El 29, 30 y 31 de diciembre solo hay delivery.':'Los fines de semana no hay pick up; lo cambiamos a delivery.')}
   document.querySelectorAll('#o-mode .opt').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mode);if(b.dataset.mode==='pickup'){b.disabled=!pickOk;b.style.opacity=pickOk?1:.4}});
   // Ventanas
   const wins=mode==='pickup'?['10:00 a. m. – 5:00 p. m. (horario de pick up)']:(is24?WIN24:WIN);
@@ -810,7 +821,8 @@ $('#lbClose').onclick=()=>lb.classList.remove('on');
 lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on')){lb.classList.remove('on');e.stopImmediatePropagation()}},true);
 /* Aviso de fiestas: visible del 1-12 al 1-1 */
-{const t=hnNow().date.slice(5);if(t>='12-01'||t==='01-01')document.querySelectorAll('[data-fest]').forEach(e=>e.hidden=false)}
+{const d=hnNow().date,t=d.slice(5);if(t>='12-01'||(t<'02-01'&&d<REOPEN))document.querySelectorAll('[data-fest]').forEach(e=>e.hidden=false)}
+{const t=new Date(REOPEN+'T12:00:00Z');document.querySelectorAll('[data-reopen]').forEach(e=>e.textContent=`${t.getUTCDate()} de ${MONTHS[t.getUTCMonth()]}`);document.querySelectorAll('[data-reopen-last]').forEach(e=>e.textContent=String(t.getUTCDate()-1))}
 /* Navidad: del 1-12 al 6-1 (o ?navidad=1 / ?navidad=0 para probar) */
 const XMAS=(()=>{const q=new URLSearchParams(location.search).get('navidad');if(q!==null)return q==='1';const t=hnNow().date.slice(5);return t>='12-01'||t<='01-06'})();
 function xmas(){
