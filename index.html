@@ -365,7 +365,7 @@ footer .xm-holly{margin-bottom:16px}
   <div class="xm"><svg class="xm-holly" viewBox="0 0 220 22" aria-hidden="true"><path d="M2 12H80M140 12H218" stroke="currentColor" stroke-width=".8"/><g fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"><path transform="translate(107 12) rotate(-165) scale(1.05)" d="M0 0C3-3 6-3 8-4 9-2 11-2 13-4 14-2 16-1 18-3 19-1 21 0 24 0 21 0 19 1 18 3 16 1 14 2 13 4 11 2 9 2 8 4 6 3 3 3 0 0Z"/><path transform="translate(107 12) rotate(-165) scale(1.05)" d="M2 0H21" stroke-width=".6"/><path transform="translate(113 12) rotate(-15) scale(1.05)" d="M0 0C3-3 6-3 8-4 9-2 11-2 13-4 14-2 16-1 18-3 19-1 21 0 24 0 21 0 19 1 18 3 16 1 14 2 13 4 11 2 9 2 8 4 6 3 3 3 0 0Z"/><path transform="translate(113 12) rotate(-15) scale(1.05)" d="M2 0H21" stroke-width=".6"/></g><circle cx="107.6" cy="14" r="2.3" fill="#8E3236"/><circle cx="112.4" cy="14" r="2.3" fill="#8E3236"/><circle cx="110" cy="10.2" r="2.3" fill="#8E3236"/></svg><p class="xm-wish">Felices fiestas</p></div>
   <p class="eyebrow">What's for dessert?</p>
   <img class="logo" src="img/kremo-logo.png" alt="Kremó" loading="lazy">
-  <p>Precios en lempiras, sin ISV. Si necesitas factura, se suma el 15 % de ISV al total.<br>Tegucigalpa, Honduras.</p>
+  <p>Precios en lempiras, sin ISV. Si necesitas factura, se suma el 15 % de ISV sobre los postres (el envío no lleva ISV).<br>Tegucigalpa, Honduras.</p>
 </footer>
 
 <div class="bar" id="bar" hidden>
@@ -438,12 +438,12 @@ footer .xm-holly{margin-bottom:16px}
 
     <div class="totals">
       <div><span>Postres</span><span id="o-sub">L 0</span></div>
+      <div id="o-isvrow" hidden><span>ISV 15 % sobre los postres (factura)</span><span id="o-isv">L 0</span></div>
       <div id="o-delrow"><span id="o-dellabel">Delivery</span><span id="o-del">L 130</span></div>
-      <div id="o-isvrow" hidden><span>ISV 15 % (factura)</span><span id="o-isv">L 0</span></div>
       <div class="t"><span>Total</span><span id="o-total">L 0</span></div>
     </div>
     <p class="hint">Los precios no incluyen ISV.</p>
-    <label class="check"><input type="checkbox" id="o-inv"><span>Necesito factura (se suma el 15 % de ISV al total)</span></label>
+    <label class="check"><input type="checkbox" id="o-inv"><span>Necesito factura (se suma el 15 % de ISV sobre los postres; el envío no lleva ISV)</span></label>
     <div id="o-invf" hidden>
       <label class="field"><span>Nombre o empresa para la factura</span><input type="text" id="o-invname" autocomplete="organization"></label>
       <label class="field"><span>RTN</span><input type="text" id="o-rtn" inputmode="numeric" maxlength="16" placeholder="14 dígitos" required aria-describedby="o-rtnhint"></label>
@@ -508,7 +508,7 @@ const MENU=[
   {id:'lotus',name:'Lotus Biscoff Cheesecake',img:null,out:true,desc:'',sizes:std(650,1250)},
  ]},
  {id:'signature',cover:'monkey-bread',name:'Signature by Kremó',chip:'Signature',desc:'Nuestra creación insignia.',items:[
-  {id:'monkey',tags:['nut'],lev:true,name:'Monkey Bread',img:'monkey-bread',badge:'Solo jueves y viernes',warn:true,days:[4,5],desc:'Masa madre al estilo cinnamon roll en bolitas cubiertas de canela caramelizada, con praliné de pecanas y glaseado de queso crema.',sizes:[{n:M,p:490,s:'rinde 4–5 personas'},{n:F,p:1200,s:'rinde 10–12 personas'}]},
+  {id:'monkey',tags:['nut'],lev:true,pause:true,name:'Monkey Bread',img:'monkey-bread',badge:'Vuelve en enero',warn:true,days:[4,5],desc:'Masa madre al estilo cinnamon roll en bolitas cubiertas de canela caramelizada, con praliné de pecanas y glaseado de queso crema.',sizes:[{n:M,p:490,s:'rinde 4–5 personas'},{n:F,p:1200,s:'rinde 10–12 personas'}]},
  ]},
  {id:'tresleches',cover:'tl-fresa',name:'Tres leches · Cuchareables',chip:'Tres leches',desc:'En capas, cremosos, para disfrutar cucharada a cucharada.',note:'Porción individual: solo en PedidosYa',items:[
   {id:'tlarandanos',name:'Tres leches de arándanos',img:'tl-arandanos',desc:'',sizes:tl(660,1220)},
@@ -526,7 +526,7 @@ const MENU=[
  ]},
  {id:'cakes',cover:'london-cake',name:'Cakes',chip:'Cakes',desc:'De capas, para ocasiones especiales.',items:[
   {id:'london',name:'London Cake',img:'london-cake',desc:'Tres capas de bizcocho húmedo de chocolate, rellenas de toffee batido y cubiertas con ganache de chocolate.',sizes:cake(1150,2150)},
-  {id:'carrot',name:'Carrot Cake',img:'carrot-cake',desc:'Bizcocho de zanahoria especiado, con centro de dulce de leche y crema suave estilo cream cheese.',sizes:cake(910,1750)},
+  {id:'carrot',tags:['nut'],name:'Carrot Cake',img:'carrot-cake',desc:'Bizcocho de zanahoria especiado, con centro de dulce de leche y crema suave estilo cream cheese. Lleva nueces y pecanas.',sizes:cake(910,1750)},
   {id:'redvelvet',name:'Red Velvet Cake',img:'red-velvet',desc:'En capas, relleno de crema estilo cream cheese y coronado con frutos rojos frescos.',sizes:cake(780,1450)},
  ]},
  {id:'panaderia',cover:'brioche-molde',name:'Panadería · Brioche',chip:'Panadería',desc:'Pan suave y mantequilloso, de masa madre.',note:'Se pide con 3 días de anticipación',noteHref:'#pedir',items:[
@@ -639,7 +639,7 @@ function openDetail(id){
   const im=src(i);
   $('#d-photo').innerHTML=im?`<img src="${im}" alt="${esc(i.name)}" ${i.contain?'style="object-fit:contain;padding:30px"':''}>`:ph(i);
   $('#d-name').textContent=i.name; $('#d-desc').textContent=i.desc; $('#d-diet').innerHTML=diet(i);
-  $('#d-note').textContent=i.days?'Solo jueves y viernes, y se pide con 3 días de anticipación (es de masa leudada).':i.lev?'Se pide con 3 días de anticipación (es de masa leudada).':(i.id==='carrottl'||MENU[3].items.includes(i))?'Entero, para compartir. La porción individual va por PedidosYa.':'';
+  $('#d-note').textContent=i.pause?`Vuelve en enero: solo jueves y viernes, desde el ${pauseTxt()}, con 3 días de anticipación.`:i.days?'Solo jueves y viernes, y se pide con 3 días de anticipación (es de masa leudada).':i.lev?'Se pide con 3 días de anticipación (es de masa leudada).':(i.id==='carrottl'||MENU[3].items.includes(i))?'Entero, para compartir. La porción individual va por PedidosYa.':'';
   drawSizes();
   $('#d-topwrap').hidden=!i.toppings;
   if(i.toppings) drawTops();
@@ -699,14 +699,22 @@ const inRanges=(iso,R)=>R.some(([a,b])=>iso>=a&&iso<=b);
 const isClosed=iso=>CLOSED.includes(iso.slice(5))||inRanges(iso,CLOSED_RANGES);
 const nextOpen=iso=>{while(isClosed(iso))iso=addDays(iso,1);return iso};
 /* Lista de fechas: solo días abiertos (no se puede elegir el 25-12 ni el 1-1) */
-function fillDates(){const el=$('#o-date'),prev=el.value,m=minDate(),o=[];for(let i=0;i<60;i++){const d=addDays(m,i);if(!isClosed(d))o.push(`<option value="${d}">${human(d).replace(/^./,c=>c.toUpperCase())}</option>`)}el.innerHTML=o.join('');const ok=prev&&el.querySelector(`option[value="${prev}"]`);el.value=ok?prev:el.options[0].value;return !!prev&&!ok}
-function minDate(lev=hasLev()){const n=hnNow();return nextOpen(addDays(n.date,(lev?3:1)+(n.hour<15?0:1)))}
+function fillDates(){const el=$('#o-date'),prev=el.value,m=minDate(),o=[];for(let i=0;i<60;i++){const d=addDays(m,i),r=dayRule();if(!isClosed(d)&&(!r||r.includes(dow(d))))o.push(`<option value="${d}">${human(d).replace(/^./,c=>c.toUpperCase())}</option>`)}el.innerHTML=o.join('');const ok=prev&&el.querySelector(`option[value="${prev}"]`);el.value=ok?prev:el.options[0].value;return !!prev&&!ok}
+const hasPause=()=>cart.some(x=>ITEMS[x.id].pause);
+const reopenTxt=()=>{const t=new Date(REOPEN+'T12:00:00Z');return `${t.getUTCDate()} de ${MONTHS[t.getUTCMonth()]}`};
+/* Monkey Bread en pausa (pause:true): con él en el carrito, la primera fecha es la reapertura (REOPEN). Para volver a venderlo antes, quitar pause:true. */
+/* Días fijos (Monkey Bread: days:[4,5] = jueves y viernes): con él en el carrito, el formulario solo ofrece esos días. */
+const dayRule=()=>{const x=cart.find(x=>ITEMS[x.id].days);return x?ITEMS[x.id].days:null};
+const firstOk=(d,days)=>{while(isClosed(d)||(days&&!days.includes(dow(d))))d=addDays(d,1);return d};
+const pauseFirst=()=>firstOk(REOPEN,ITEMS.monkey.days);
+const pauseTxt=()=>human(pauseFirst()).replace(/^\S+ /,'');
+function minDate(lev=hasLev(),rules=true){const n=hnNow();let d=nextOpen(addDays(n.date,(lev?3:1)+(n.hour<15?0:1)));if(!rules)return d;if(hasPause()&&d<REOPEN)d=REOPEN;return firstOk(d,dayRule())}
 let mode='delivery', pay='transferencia';
 /* Link de pago con tarjeta (CompraClick BAC). Pegar aquí el link fijo de Kremó; vacío = se manda por el chat. */
 const PAY_LINK='';
 const ACCT='758852571'; /* Cuenta BAC de KREMÓ S.A. (la misma de la imagen de medios de pago v3) */
 function fee(wd){const z=$('#o-zonesel').value;return z==='fuera'?260:(wd===0?160:130)}
-function calc(){const d=$('#o-date').value, wd=d?dow(d):null, sub=subtotal(), del=mode==='delivery'?fee(wd):0, inv=$('#o-inv').checked, isv=inv?Math.round((sub+del)*15)/100:0;return{sub,del,inv,isv,total:Math.round((sub+del+isv)*100)/100,wd}}
+function calc(){const d=$('#o-date').value, wd=d?dow(d):null, sub=subtotal(), del=mode==='delivery'?fee(wd):0, inv=$('#o-inv').checked, isv=inv?Math.round(sub*15)/100:0;return{sub,del,inv,isv,total:Math.round((sub+del+isv)*100)/100,wd}}
 function orderTotal(){return calc().total}
 function drawPay(){
   document.querySelectorAll('#o-pay .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pay===pay));
@@ -725,6 +733,8 @@ function drawPay(){
 }
 const WIN=['10:00 a. m. – 12:00 m.','11:00 a. m. – 1:00 p. m.','1:00 – 3:00 p. m.','3:00 – 5:00 p. m.'];
 const WIN24=['10:00 a. m. – 12:00 m.','11:00 a. m. – 1:00 p. m.','12:00 m. – 2:00 p. m.'];
+/* 31 de diciembre: 10–12 ya está lleno (Ariel, 26-12); solo estas tres ventanas. */
+const WIN31=['12:00 m. – 2:00 p. m.','1:00 – 3:00 p. m.','2:00 – 4:00 p. m.'];
 
 function drawOrder(){
   const ul=$('#o-items');
@@ -739,14 +749,16 @@ function cutText(){
   const n=hnNow(), m=minDate(), closed=n.hour>=15, lev=hasLev();
   const pushed=m>addDays(n.date,(lev?3:1)+(closed?1:0));
   $('#o-cut').classList.toggle('closed',closed||lev||pushed);
-  $('#o-cuttxt').textContent=pushed&&!lev
+  $('#o-cuttxt').textContent=hasPause()&&m===pauseFirst()
+    ?`El Monkey Bread vuelve en enero: solo jueves y viernes, desde el ${pauseTxt()}, con 3 días de anticipación.`
+    :pushed&&!lev
     ?`La primera fecha disponible para tu pedido es el ${human(m)}.`
     :lev
     ?`Los panes, el brioche y el Monkey Bread se piden con 3 días de anticipación (antes de las 3:00 p. m.). La primera fecha disponible para tu pedido es el ${human(m)}.`
     :closed
     ?`Ya cerramos los pedidos para mañana (el cierre es a las 3:00 p. m.). Tu pedido queda registrado a partir del ${human(m)}.`
     :`Pide antes de las 3:00 p. m. para recibir mañana. Después de esa hora, tu pedido pasa al día siguiente.`;
-  $('#heroCut').textContent=closed?` Hoy ya cerramos pedidos para mañana: puedes agendar a partir del ${human(minDate(false))}.`:'';
+  $('#heroCut').textContent=closed?` Hoy ya cerramos pedidos para mañana: puedes agendar a partir del ${human(minDate(false,false))}.`:'';
 }
 function drawLogistics(){
   const dEl=$('#o-date'), m=minDate();
@@ -760,7 +772,7 @@ function drawLogistics(){
   if(mode==='pickup'&&!pickOk){mode='delivery';msgs.push(noPick?'El 29, 30 y 31 de diciembre solo hay delivery.':'Los fines de semana no hay pick up; lo cambiamos a delivery.')}
   document.querySelectorAll('#o-mode .opt').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mode);if(b.dataset.mode==='pickup'){b.disabled=!pickOk;b.style.opacity=pickOk?1:.4}});
   // Ventanas
-  const wins=mode==='pickup'?['10:00 a. m. – 5:00 p. m. (horario de pick up)']:(is24?WIN24:WIN);
+  const wins=mode==='pickup'?['10:00 a. m. – 5:00 p. m. (horario de pick up)']:(is24?WIN24:d&&d.slice(5)==='12-31'?WIN31:WIN);
   const w=$('#o-win'), prev=w.value; w.innerHTML=wins.map(x=>`<option>${x}</option>`).join(''); if(wins.includes(prev))w.value=prev;
   $('#o-win').closest('.field').querySelector('span').textContent=mode==='pickup'?'Horario':'Ventana de 2 horas';
   if(is24)msgs.push('24 de diciembre: entregas de 10:00 a. m. a 2:00 p. m.');
@@ -804,9 +816,9 @@ function waHref(){
     x.gift?`   🎁 Envoltura de regalo con chongo (+${L(GIFT)} c/u)`:null, x.ded?`   ✍️ Dedicatoria: «${x.ded}»`:null, x.note?`   📝 ${x.note}`:null].filter(Boolean).join('\n')});
   const txt=[`¡Hola, Kremó! ${name?'Soy '+name+'. ':''}Quiero hacer este pedido:`,'',...lines,'',
     `Postres: ${L(subtotal())}`,
+    c.inv?`ISV 15 % (sobre los postres): ${L(c.isv)}`:null,
     mode==='delivery'?`Delivery: ${L(del)}`:'Pick up en Edificio Palmira',
     mode==='delivery'?`📍 ${$('#o-col').value.trim()} (${({urbano:'casco urbano',fuera:'fuera del casco urbano'})[$('#o-zonesel').value]})`:null,
-    c.inv?`ISV 15 %: ${L(c.isv)}`:null,
     `Total: ${L(c.total)}`,
     c.inv?`🧾 Necesito factura${inv?' a nombre de '+inv:''}${rtn?' · RTN '+rtn:''}`:null,'',
     d?`📅 ${human(d)} · ${$('#o-win').value}`:'',
