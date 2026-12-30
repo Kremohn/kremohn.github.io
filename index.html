@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#21201D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Inter:wght@300;500&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
 <style>
 :root{
   --bg:#21201D; --surface:#292723; --surface-2:#322F2A; --line:rgba(236,228,217,.14); --line-2:rgba(236,228,217,.28);
@@ -260,6 +260,17 @@ footer .xm-holly{margin-bottom:16px}
 .lb.on{opacity:1;pointer-events:auto}
 .lb img{max-height:calc(100dvh - 110px);max-width:100%;width:auto;border-radius:12px}
 .lb .close{position:fixed}
+/* ===== Ventana emergente de cierre (hasta REOPEN) ===== */
+.pop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px 20px calc(20px + var(--safe-b));background:rgba(15,14,12,.82);overflow-y:auto}
+.pop-c{position:relative;width:100%;max-width:400px;background:var(--bg);border:1px solid rgba(217,167,106,.45);border-radius:22px;padding:60px 26px 28px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55);font-family:"Inter",system-ui,sans-serif;font-weight:300}
+.pop-c:focus{outline:none}
+.pop-c h2{font:400 29px/1.2 "Gilda Display",Georgia,serif;color:var(--fg);text-wrap:balance}
+.pop-c i{display:block;width:44px;height:1px;background:var(--warn);margin:20px auto}
+.pop-c p{font-size:16px;line-height:1.55;color:var(--soft);text-wrap:balance}
+.pop-c p b{font-weight:500;color:var(--warn);white-space:nowrap}
+.pop-c .btn{width:100%;margin-top:26px;font-family:inherit;padding:17px 22px;cursor:pointer}
+.pop-c .close{width:44px;height:44px;cursor:pointer}
+.pop-c .close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -480,6 +491,15 @@ footer .xm-holly{margin-bottom:16px}
   <a class="btn ghost" href="img/pickup.jpg" target="_blank" rel="noopener">Abrir la imagen para guardarla</a>
 </div>
 
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" aria-describedby="popD" hidden>
+  <div class="pop-c" tabindex="-1">
+    <button class="close" id="popX" type="button" aria-label="Cerrar aviso"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <h2 id="popT">Ya no estamos aceptando pedidos para este año</h2>
+    <i aria-hidden="true"></i>
+    <p id="popD">La entrega más próxima será el <b data-reopen-day>lunes 11 de enero</b>.</p>
+    <button class="btn solid" id="popGo" type="button">Programar para enero</button>
+  </div>
+</div>
 <script>
 /* Menú. Precios y nombres del menú en línea vigente (Ariel, 7-12-2026). */
 const M='Mediano', F='Familiar', G='Grande';
@@ -847,7 +867,22 @@ function xmas(){
   for(let i=0;i<46;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.6,v:.18+Math.random()*.45,a:.18+Math.random()*.4,p:Math.random()*6.3});
   (function tick(){if(!document.hidden){x.clearRect(0,0,W,H);for(const f of F){f.y+=f.v;f.p+=.01;f.x+=Math.sin(f.p)*.25;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}x.globalAlpha=f.a;x.fillStyle='#ECE4D9';x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}requestAnimationFrame(tick)})();
 }
-stage(); renderMenu(); if(XMAS)xmas(); route(); updBar(); cutText(); drawPay(); setInterval(cutText,60000);
+/* Ventana emergente de cierre (Ariel, 29-12-2026): una vez por visita; deja de salir sola en REOPEN, hora de Honduras */
+function closedPop(){
+  const d=hnNow().date, pop=$('#pop'); if(d>=REOPEN)return;
+  try{if(sessionStorage.getItem('kremo-cierre'))return}catch(e){}
+  if(d>='2027-01-01')$('#popT').textContent='Estamos de descanso';
+  $('#popD b').textContent=human(minDate(false,false));
+  const rest=[...document.body.children].filter(e=>e!==pop&&!/^(SCRIPT|STYLE)$/.test(e.tagName));
+  const key=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();close()}};
+  function close(){pop.hidden=true;rest.forEach(e=>e.inert=false);document.body.style.overflow='';document.removeEventListener('keydown',key,true);try{sessionStorage.setItem('kremo-cierre','1')}catch(e){}}
+  pop.hidden=false;rest.forEach(e=>e.inert=true);document.body.style.overflow='hidden';document.addEventListener('keydown',key,true);
+  $('#popX').onclick=close;
+  $('#popGo').onclick=()=>{close();if(!$('#v-home').hidden)$('#categorias').scrollIntoView()};
+  pop.onclick=e=>{if(e.target===pop)close()};
+  $('.pop-c').focus({preventScroll:true});
+}
+stage(); renderMenu(); if(XMAS)xmas(); route(); updBar(); cutText(); drawPay(); setInterval(cutText,60000); closedPop();
 </script>
 </body>
 </html>
